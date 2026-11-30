@@ -192,6 +192,78 @@ async function verifySePaySignature(request, rawBody, secretKey) {
   return { valid: false, reason: 'signature_mismatch' };
 }
 
+function resolveRoomLineIdentities(lines, fields) {
+  const list = Array.isArray(lines) ? lines : [];
+  const f = fields || {};
+  const hostUid = String((f.hostUid && f.hostUid.v) || '').trim();
+  const hostName = String((f.customer && f.customer.v) || (f.cust && f.cust.v) || '').trim();
+  const uidNames = {};
+
+  for (const c of list) {
+    const rawUid = (c && c.uid) ? String(c.uid).trim() : '';
+    const rawName = String((c && (c.uname || c.owner)) || 'Bạn').trim() || 'Bạn';
+    const normName = rawName.toLowerCase();
+    if (rawUid && !(c && c.proxy)) {
+      if (!uidNames[rawUid]) uidNames[rawUid] = [];
+      if (!uidNames[rawUid].includes(normName)) uidNames[rawUid].push(normName);
+    }
+  }
+
+  const primaryNameByUid = {};
+  if (hostUid && hostName) {
+    primaryNameByUid[hostUid] = hostName.toLowerCase();
+  }
+  for (const u of Object.keys(uidNames)) {
+    if (!primaryNameByUid[u] && uidNames[u].length >= 2) {
+      primaryNameByUid[u] = uidNames[u][0];
+    }
+  }
+
+  const pass1 = list.map(c => {
+    const rawUid = (c && c.uid) ? String(c.uid).trim() : '';
+    const rawName = String((c && (c.uname || c.owner)) || 'Bạn').trim() || 'Bạn';
+    const normName = rawName.toLowerCase();
+    let effectiveUid = rawUid;
+    if (!rawUid || (c && c.proxy === true)) {
+      effectiveUid = '';
+    } else if (primaryNameByUid[rawUid] && primaryNameByUid[rawUid] !== normName) {
+      effectiveUid = '';
+    }
+    return { name: rawName, normName, effectiveUid };
+  });
+
+  const realUidByNormName = {};
+  for (const item of pass1) {
+    if (!item.effectiveUid) continue;
+    if (realUidByNormName[item.normName] === undefined) {
+      realUidByNormName[item.normName] = item.effectiveUid;
+    } else if (realUidByNormName[item.normName] !== item.effectiveUid) {
+      realUidByNormName[item.normName] = null;
+    }
+  }
+  if (hostUid && hostName) {
+    const hostNorm = hostName.toLowerCase();
+    if (realUidByNormName[hostNorm] === undefined) {
+      realUidByNormName[hostNorm] = hostUid;
+    } else if (realUidByNormName[hostNorm] && realUidByNormName[hostNorm] !== hostUid) {
+      realUidByNormName[hostNorm] = null;
+    }
+  }
+
+  return pass1.map(item => {
+    let finalUid = item.effectiveUid;
+    if (!finalUid && realUidByNormName[item.normName]) {
+      finalUid = realUidByNormName[item.normName];
+    }
+    return {
+      name: item.name,
+      normName: item.normName,
+      effectiveUid: finalUid,
+      payKey: finalUid ? ('u:' + finalUid) : ('n:' + item.normName)
+    };
+  });
+}
+
 function computeRoomBillSplit(lastWrap) {
   const lines = lastWrap && Array.isArray(lastWrap.lines) ? lastWrap.lines : [];
   const fields = (lastWrap && lastWrap.fields) || {};
@@ -199,8 +271,11 @@ function computeRoomBillSplit(lastWrap) {
   const ship = Math.max(0, Number(fields.ship && fields.ship.v) || 0);
   let sub = 0;
   const personMap = {};
+  const lineIds = resolveRoomLineIdentities(lines, fields);
 
-  for (const c of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const c = lines[i];
+    const info = lineIds[i];
     const qty = Number(c.qty) || 1;
     let topSum = 0;
     if (Array.isArray(c.toppings)) {
@@ -209,15 +284,9 @@ function computeRoomBillSplit(lastWrap) {
     const lineTot = ((Number(c.price) || 0) + topSum) * qty;
     sub += lineTot;
 
-    const name = String(c.uname || c.owner || 'Bạn').trim() || 'Bạn';
-    const uid = c.uid ? String(c.uid).trim() : '';
-    const nameKey = 'n:' + name.toLowerCase();
-    const key = uid ? ('u:' + uid) : nameKey;
-    if (uid && !personMap[key] && personMap[nameKey]) {
-      personMap[key] = personMap[nameKey];
-      personMap[key].uid = uid;
-      delete personMap[nameKey];
-    }
+    const name = info ? info.name : (String(c.uname || c.owner || 'Bạn').trim() || 'Bạn');
+    const uid = info ? info.effectiveUid : '';
+    const key = info ? info.payKey : ('n:' + name.toLowerCase());
     if (!personMap[key]) {
       personMap[key] = {
         uid,

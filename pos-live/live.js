@@ -1366,10 +1366,142 @@
     return p.join(' · ');
   }
 
-  /* Kiểm tra quyền chỉnh sửa dòng: chỉ chính chủ (uid thuộc trình duyệt/máy này) mới được sửa hoặc xóa */
-  function canEditRow(c) {
-    if (!c.uid || c.uid === myUid) return true;
-    return myUids.indexOf(c.uid) !== -1;
+  function resolveCartLineIdentities(lines) {
+    var list = Array.isArray(lines) ? lines : [];
+    var hostUid = (typeof getHostUid === 'function') ? getHostUid() : '';
+    var hostName = (typeof getHostName === 'function') ? getHostName() : '';
+    var uidNames = {};
+
+    list.forEach(function (c) {
+      var rawUid = (c && c.uid) ? String(c.uid).trim() : '';
+      var rawName = String((c && (c.uname || c.owner)) || 'Bạn').trim() || 'Bạn';
+      var normName = rawName.toLowerCase();
+      if (rawUid && !(c && c.proxy)) {
+        if (!uidNames[rawUid]) uidNames[rawUid] = [];
+        if (uidNames[rawUid].indexOf(normName) === -1) uidNames[rawUid].push(normName);
+      }
+    });
+
+    var primaryNameByUid = {};
+    if (hostUid && hostName) {
+      primaryNameByUid[hostUid] = String(hostName).trim().toLowerCase();
+    }
+    Object.keys(uidNames).forEach(function (u) {
+      if (!primaryNameByUid[u] && uidNames[u].length >= 2) {
+        primaryNameByUid[u] = uidNames[u][0];
+      }
+    });
+
+    var pass1 = list.map(function (c) {
+      var rawUid = (c && c.uid) ? String(c.uid).trim() : '';
+      var rawName = String((c && (c.uname || c.owner)) || 'Bạn').trim() || 'Bạn';
+      var normName = rawName.toLowerCase();
+      var effectiveUid = rawUid;
+      var isProxy = false;
+      var isLegacyProxy = false;
+
+      if (!rawUid || (c && c.proxy === true)) {
+        effectiveUid = '';
+        isProxy = true;
+      } else if (primaryNameByUid[rawUid] && primaryNameByUid[rawUid] !== normName) {
+        effectiveUid = '';
+        isProxy = true;
+        isLegacyProxy = true;
+      }
+
+      return {
+        name: rawName,
+        normName: normName,
+        effectiveUid: effectiveUid,
+        isProxy: isProxy,
+        isLegacyProxy: isLegacyProxy
+      };
+    });
+
+    var realUidByNormName = {};
+    pass1.forEach(function (item) {
+      if (!item.effectiveUid) return;
+      if (realUidByNormName[item.normName] === undefined) {
+        realUidByNormName[item.normName] = item.effectiveUid;
+      } else if (realUidByNormName[item.normName] !== item.effectiveUid) {
+        realUidByNormName[item.normName] = null;
+      }
+    });
+    if (hostUid && hostName) {
+      var hostNorm = String(hostName).trim().toLowerCase();
+      if (realUidByNormName[hostNorm] === undefined) {
+        realUidByNormName[hostNorm] = hostUid;
+      } else if (realUidByNormName[hostNorm] && realUidByNormName[hostNorm] !== hostUid) {
+        realUidByNormName[hostNorm] = null;
+      }
+    }
+
+    return pass1.map(function (item) {
+      var finalUid = item.effectiveUid;
+      if (!finalUid && realUidByNormName[item.normName]) {
+        finalUid = realUidByNormName[item.normName];
+      }
+      return {
+        name: item.name,
+        normName: item.normName,
+        effectiveUid: finalUid,
+        payKey: finalUid ? ('u:' + finalUid) : ('n:' + item.normName),
+        isProxy: item.isProxy,
+        isLegacyProxy: item.isLegacyProxy
+      };
+    });
+  }
+
+  function isRowForCurrentUser(info) {
+    if (!info) return false;
+    if (info.effectiveUid) return isMyUid(info.effectiveUid);
+    return !!(myUname && info.normName === myUname.trim().toLowerCase());
+  }
+
+  function resolveDrinkerUidByName(drinkerName) {
+    var clean = String(drinkerName || '').trim();
+    var norm = clean.toLowerCase();
+    var myNorm = String(myUname || '').trim().toLowerCase();
+    if (!norm || (myNorm && norm === myNorm)) return myUid;
+
+    var lineIds = resolveCartLineIdentities(cart);
+    for (var i = 0; i < lineIds.length; i++) {
+      if (lineIds[i].normName === norm && lineIds[i].effectiveUid) {
+        return lineIds[i].effectiveUid;
+      }
+    }
+
+    var hostUid = (typeof getHostUid === 'function') ? getHostUid() : '';
+    var hostName = (typeof getHostName === 'function') ? getHostName() : '';
+    if (hostUid && hostName && String(hostName).trim().toLowerCase() === norm) {
+      return hostUid;
+    }
+
+    var now = Date.now();
+    var cids = Object.keys(onlineUsers || {});
+    for (var j = 0; j < cids.length; j++) {
+      var u = onlineUsers[cids[j]];
+      if (!u || !u.uid || !u.uname || (now - (u.lastSeen || 0) > 12000)) continue;
+      if (String(u.uname).trim().toLowerCase() === norm) {
+        return String(u.uid).trim();
+      }
+    }
+    return '';
+  }
+
+  /* Kiểm tra quyền chỉnh sửa dòng: người tạo dòng hoặc chính chủ phần ăn/uống mới được sửa hoặc xóa */
+  function canEditRow(c, resolvedInfo) {
+    if (!c) return false;
+    if (c.addedByUid && isMyUid(c.addedByUid)) return true;
+    if (!c.addedByUid && c.uid && isMyUid(c.uid)) return true;
+    if (resolvedInfo && isRowForCurrentUser(resolvedInfo)) return true;
+    if (!resolvedInfo && !c.addedByUid && !c.proxy && c.uid && isMyUid(c.uid)) return true;
+    if (!c.addedByUid && !c.uid && !c.proxy) {
+      var rowNorm = String(c.uname || c.owner || '').trim().toLowerCase();
+      var myNorm = String(myUname || '').trim().toLowerCase();
+      if (!rowNorm || (myNorm && rowNorm === myNorm)) return true;
+    }
+    return false;
   }
 
   var lidSeq = 0;
@@ -1388,8 +1520,14 @@
   }
   function normLine(c) {
     c.toppings = c.toppings || [];
+    c.addedByUid = c.addedByUid ? String(c.addedByUid).trim() : '';
+    c.proxy = !!c.proxy;
     c.owner = c.owner || c.uname || myUname;
-    c.uid = c.uid || myUid;
+    if (c.uid === undefined || c.uid === null) {
+      c.uid = (!c.addedByUid && !c.proxy) ? myUid : '';
+    } else {
+      c.uid = String(c.uid).trim();
+    }
     c.uname = c.uname || c.owner || myUname;
     c.ucolor = c.ucolor || myUcolor;
     c.sugar = c.sugar || '100%';
@@ -2147,13 +2285,15 @@
     }
 
     // 1. Những người đã đặt món trong giỏ hàng
-    cart.forEach(function (c) {
-      var nm = (c.uname || c.owner || '').trim();
+    var lineIds = resolveCartLineIdentities(cart);
+    cart.forEach(function (c, idx) {
+      var info = lineIds[idx];
+      var nm = (info && info.name) ? info.name : (c.uname || c.owner || '').trim();
       if (!nm) return;
-      var isMeRow = isMyUid(c.uid) || (!c.uid && myUname && nm.toLowerCase() === myUname.trim().toLowerCase());
+      var isMeRow = isRowForCurrentUser(info);
       var col = isMeRow ? myUcolor : (c.ucolor || '#0A7259');
       var addN = (c.size !== 'TP') ? (c.qty || 1) : 1;
-      upsertParticipant(c.uid || '', nm, col, { countAdd: addN, isMe: isMeRow });
+      upsertParticipant(info ? info.effectiveUid : '', nm, col, { countAdd: addN, isMe: isMeRow });
     });
 
     // 2. Bản thân người dùng hiện tại
@@ -3993,7 +4133,10 @@
     for (var i = 0; i < sp.people.length; i++) {
       var p = sp.people[i];
       if (targetKey && getMemberPayKey(p) === targetKey) return p;
-      if (targetNameLow && String(p.name || '').trim().toLowerCase() === targetNameLow) return p;
+    }
+    for (var j = 0; j < sp.people.length; j++) {
+      var p2 = sp.people[j];
+      if (targetNameLow && String(p2.name || '').trim().toLowerCase() === targetNameLow) return p2;
     }
     return null;
   }
@@ -4032,10 +4175,11 @@
 
     var targetKey = getMemberPayKey(spMember);
     var targetNameLow = String(spMember.name || '').trim().toLowerCase();
-    var memberLines = cart.filter(function (c) {
-      var rk = getMemberPayKey({ uid: c.uid || '', name: c.uname || c.owner || '' });
-      if (targetKey && rk === targetKey) return true;
-      return targetNameLow && String(c.uname || c.owner || '').trim().toLowerCase() === targetNameLow;
+    var donateLineIds = resolveCartLineIdentities(cart);
+    var memberLines = cart.filter(function (c, idx) {
+      var info = donateLineIds[idx];
+      if (targetKey && info && info.payKey === targetKey) return true;
+      return !targetKey && targetNameLow && info && info.normName === targetNameLow;
     });
 
     var avEl = $('donateTargetAvatar');
@@ -5491,18 +5635,22 @@
       $('cartTableActHead').textContent = submitted ? 'TRẢ' : (placed ? 'KHÓA' : 'SỬA');
     }
 
+    cart.forEach(function (c) { normLine(c); });
+    var lineIds = resolveCartLineIdentities(cart);
+
     cart.forEach(function (c, idx) {
-      normLine(c);
       var li = document.createElement('li');
       li.className = 'c-row';
       li.dataset.lid = c.lid;
 
-      var isMine = canEditRow(c);
+      var info = lineIds[idx];
+      var isRowForMe = isRowForCurrentUser(info);
+      var isMine = canEditRow(c, info);
       var canManagePay = canActAsHostOrOpen();
       var canMutateRow = isMine && !submitted && !placed;
       var shortOpt = shortOptText(c);
-      var ucol = (isMine ? myUcolor : (c.ucolor || '#0A7259'));
-      var rowPayTarget = { uid: c.uid || '', name: c.uname || c.owner || 'Khách' };
+      var ucol = (isRowForMe ? myUcolor : (c.ucolor || '#0A7259'));
+      var rowPayTarget = { uid: info ? info.effectiveUid : '', name: info ? info.name : (c.uname || c.owner || 'Khách') };
       var showRowPayState = submitted;
       var rowPaid = showRowPayState ? isMemberPaid(rowPayTarget) : false;
       var rowClaimed = showRowPayState && !rowPaid && isMemberClaimed(rowPayTarget);
@@ -5524,7 +5672,7 @@
       badge.style.border = '1.5px solid ' + ucol;
       badge.style.boxShadow = '0 1px 3px ' + ucol + '25';
       badge.textContent = c.uname || c.owner || 'Khách';
-      badge.title = 'Ly của ' + (c.uname || c.owner || 'Khách') + (isMine ? ' (Bạn)' : '');
+      badge.title = 'Ly của ' + (c.uname || c.owner || 'Khách') + (isRowForMe ? ' (Bạn)' : '');
       itemCol.appendChild(badge);
 
       var desc = document.createElement('div');
@@ -5624,7 +5772,7 @@
           lblChk.onclick = function (e) { e.stopPropagation(); };
           lblChk.appendChild(chk);
           actCol.appendChild(lblChk);
-        } else if (isMine && !rowPaid) {
+        } else if (isRowForMe && !rowPaid) {
           var claimLbl = document.createElement('label');
           claimLbl.className = 'c-claim-check' + (rowClaimed ? ' is-claimed' : '');
           claimLbl.title = rowClaimed
@@ -5641,7 +5789,7 @@
           claimLbl.onclick = function (e) { e.stopPropagation(); };
           claimLbl.appendChild(claimChk);
           actCol.appendChild(claimLbl);
-        } else if (!isMine && !rowPaid && !rowClaimed && hasDonateQr) {
+        } else if (!isRowForMe && !rowPaid && !rowClaimed && hasDonateQr) {
           var donateBtn = document.createElement('button');
           donateBtn.type = 'button';
           donateBtn.className = 'c-donate-btn';
@@ -5656,10 +5804,10 @@
           var statusPill = document.createElement('span');
           statusPill.className = 'c-row-paid-pill ' + (rowPaid ? 'is-paid' : (rowClaimed ? 'is-claimed' : 'is-unpaid'));
           statusPill.title = rowPaid
-            ? (isMine ? 'Bạn đã thanh toán' : (rowPayTarget.name + ' đã thanh toán'))
+            ? (isRowForMe ? 'Bạn đã thanh toán' : (rowPayTarget.name + ' đã thanh toán'))
             : (rowClaimed
               ? (rowPayTarget.name + ' đã báo CK · Chờ Đại diện check bank')
-              : (isMine ? 'Bạn chưa thanh toán' : (rowPayTarget.name + ' chưa thanh toán')));
+              : (isRowForMe ? 'Bạn chưa thanh toán' : (rowPayTarget.name + ' chưa thanh toán')));
           if (rowPaid) {
             statusPill.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
           } else if (rowClaimed) {
@@ -6034,20 +6182,18 @@
     var hostUid = getHostUid();
     var hostName = getHostName() || myUname || 'Host';
     var personMap = {};
+    var lineIds = resolveCartLineIdentities(cart);
 
-    cart.forEach(function (c) {
-      var name = (c.uname || c.owner || 'Bạn').trim() || 'Bạn';
-      var isMeRow = isMyUid(c.uid) || (!c.uid && myUname && name.toLowerCase() === myUname.trim().toLowerCase());
+    cart.forEach(function (c, idx) {
+      var info = lineIds[idx];
+      var name = (info && info.name) ? info.name : ((c.uname || c.owner || 'Bạn').trim() || 'Bạn');
+      var isMeRow = isRowForCurrentUser(info);
       var ucol = isMeRow ? myUcolor : (c.ucolor || '#0A7259');
-      var key = c.uid ? ('u:' + c.uid) : ('n:' + name.toLowerCase());
-      if (c.uid && !personMap[key] && personMap['n:' + name.toLowerCase()]) {
-        personMap[key] = personMap['n:' + name.toLowerCase()];
-        personMap[key].uid = c.uid;
-        delete personMap['n:' + name.toLowerCase()];
-      }
+      var key = info ? info.payKey : ('n:' + name.toLowerCase());
+      var uidVal = info ? info.effectiveUid : '';
       if (!personMap[key]) {
         personMap[key] = {
-          uid: c.uid || '',
+          uid: uidVal,
           name: name,
           ucolor: ucol,
           cups: 0,
@@ -6805,6 +6951,7 @@
     curY += 2; // Now at headerH + 34
 
     // ITEMS ROWS
+    var canvasLineIds = resolveCartLineIdentities(cart);
     cart.forEach(function (c, idx) {
       var rowTop = curY + 2;
       if (idx % 2 === 1) {
@@ -6813,8 +6960,9 @@
       }
 
       var baselineY = rowTop + 20;
-      var authorName = (c.uname || c.owner || 'Khách').trim();
-      var isMeRow = isMyUid(c.uid) || (!c.uid && myUname && authorName.toLowerCase() === myUname.trim().toLowerCase());
+      var info = canvasLineIds[idx];
+      var authorName = (info && info.name) ? info.name : (c.uname || c.owner || 'Khách').trim();
+      var isMeRow = isRowForCurrentUser(info);
       var ucol = isMeRow ? myUcolor : (c.ucolor || '#0A7259');
 
       // Left color stripe
@@ -8925,6 +9073,7 @@
     $('btnSaveProfile').onclick = function () {
       var newName = ($('inputProfileName') ? $('inputProfileName').value.trim() : '') || 'Bạn';
       var oldName = myUname;
+      var renameLineIds = resolveCartLineIdentities(cart);
       myUname = newName;
       if (tempSelectedColor) {
         myUcolor = tempSelectedColor;
@@ -8950,8 +9099,13 @@
         }
       }
 
-      cart.forEach(function (c) {
-        if (canEditRow(c)) {
+      var oldNormName = String(oldName || '').trim().toLowerCase();
+      cart.forEach(function (c, idx) {
+        var info = renameLineIds[idx];
+        var isOwnedAsDrinker = info && (info.effectiveUid
+          ? isMyUid(info.effectiveUid)
+          : !!(oldNormName && info.normName === oldNormName));
+        if (isOwnedAsDrinker) {
           c.uname = newName;
           c.owner = newName;
           c.ucolor = myUcolor;
@@ -9731,6 +9885,7 @@
       }
       var noteVal = ($('custItemNote') ? $('custItemNote').value.trim() : '');
 
+      var targetUid = resolveDrinkerUidByName(drinkerName);
       var isFood = (currentStore && (currentStore.itemUnit === 'phần' || currentStore.category === 'anvat' || currentStore.category === 'comtrua'));
       if (curEditingLine) {
         // Cập nhật dòng hiện có
@@ -9745,6 +9900,9 @@
         curEditingLine.ice = curSelectedIce;
         curEditingLine.toppings = curSelectedToppings.map(function (t) { return Object.assign({}, t); });
         curEditingLine.note = noteVal;
+        curEditingLine.addedByUid = curEditingLine.addedByUid || curEditingLine.uid || myUid;
+        curEditingLine.uid = targetUid;
+        curEditingLine.proxy = !targetUid;
         curEditingLine.uname = drinkerName;
         curEditingLine.owner = drinkerName;
         touch(curEditingLine);
@@ -9760,7 +9918,9 @@
           lid: newLid(),
           rev: 1,
           by: clientId,
-          uid: myUid,
+          uid: targetUid,
+          addedByUid: myUid,
+          proxy: !targetUid,
           uname: drinkerName,
           ucolor: myUcolor,
           owner: drinkerName,
