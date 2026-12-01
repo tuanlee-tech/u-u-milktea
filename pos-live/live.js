@@ -8,7 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ================= 1. MENU DỮ LIỆU GỐC & ĐA QUÁN (MULTI-STORE) ================= */
-  var UU_MENU_VERSION = 2;
+  var UU_MENU_VERSION = 3;
   var STORE_UU = {
     id: 'uu-milktea',
     name: 'Ú Ụ Milk Tea',
@@ -317,13 +317,19 @@
     });
     store.categories = cleanCats;
 
-    // Đảm bảo mọi item đều thuộc về 1 category hợp lệ
+    // Đảm bảo mọi item đều thuộc về 1 category hợp lệ (khớp cả id lẫn name)
     if (store.categories.length > 0) {
-      var validCatKeys = store.categories.map(function (c) { return (c.name || c.id || '').trim().toLowerCase(); });
+      var validCatKeys = {};
+      store.categories.forEach(function (c) {
+        var cid = (c.id || '').trim().toLowerCase();
+        var cname = (c.name || '').trim().toLowerCase();
+        if (cid) validCatKeys[cid] = 1;
+        if (cname) validCatKeys[cname] = 1;
+      });
       store.items.forEach(function (it) {
         var k = (it.nhom || '').trim().toLowerCase();
-        if (k !== 'topping' && validCatKeys.indexOf(k) === -1) {
-          it.nhom = store.categories[0].name || store.categories[0].id;
+        if (k !== 'topping' && !validCatKeys[k]) {
+          it.nhom = store.categories[0].id || store.categories[0].name;
         }
       });
     }
@@ -5373,12 +5379,14 @@
     if (!grid.children.length) {
       if (q) {
         grid.innerHTML = '<p class="cart-empty-hint menu-empty-full">Không thấy món nào khớp từ khóa "' + esc(q) + '".</p>';
-      } else {
+      } else if (!MENU.length) {
         grid.innerHTML =
           '<div class="menu-empty-spinner" role="status" aria-live="polite">' +
             '<progress aria-label="Đang tải thực đơn" class="loading-spinner"></progress>' +
             '<span class="menu-empty-spinner-text">Đang tải thực đơn…</span>' +
           '</div>';
+      } else {
+        grid.innerHTML = '<p class="cart-empty-hint menu-empty-full">Chưa có món trong danh mục này.</p>';
       }
     }
     moLastMenuKey = menuKey;
