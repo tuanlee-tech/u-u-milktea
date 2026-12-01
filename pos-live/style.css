@@ -204,12 +204,18 @@ body {
   border-radius: 16px;
   border: 1px solid rgba(216, 196, 158, 0.12);
   backdrop-filter: blur(8px);
+  overflow-y: auto;
+  min-height: 0;
+  flex: 0 1 auto;
+  scrollbar-width: none;
 }
+.sidebar-tabs::-webkit-scrollbar { display: none; }
 .v-tab {
   display: flex;
   align-items: center;
   gap: 11px;
   width: 100%;
+  flex-shrink: 0;
   padding: 10px 14px;
   border: 1px solid transparent;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.005) 100%);

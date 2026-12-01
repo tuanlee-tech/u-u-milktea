@@ -8,6 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ================= 1. MENU DỮ LIỆU GỐC & ĐA QUÁN (MULTI-STORE) ================= */
+  var UU_MENU_VERSION = 2;
   var STORE_UU = {
     id: 'uu-milktea',
     name: 'Ú Ụ Milk Tea',
@@ -16,45 +17,74 @@
     category: 'trasua',
     itemUnit: 'ly',
     isBuiltin: true,
+    menuVersion: UU_MENU_VERSION,
     options: { hasSize: true, hasSugar: true, hasIce: true, hasToppings: true },
     noteChips: [],
     bankInfo: { bank: '', account: '', owner: '' },
     categories: [
       { id: 'trasua', name: 'Trà sữa', icon: '🧋', title: 'Trà sữa đậm vị', sub: 'Hương trà mộc đậm đà hòa quyện cùng sữa thơm béo hảo hạng' },
-      { id: 'suatuoi', name: 'Sữa tươi', icon: '🥛', title: 'Sữa tươi & Latte', sub: 'Sữa tươi thanh trùng nguyên chất thơm ngậy dinh dưỡng' },
-      { id: 'tra', name: 'Trà mộc', icon: '🍃', title: 'Trà nguyên chất thanh mát', sub: 'Lá trà tươi chọn lọc, ủ lạnh giữ trọn vị thanh tao tự nhiên' },
+      { id: 'suatuoi', name: 'Sữa tươi', icon: '🥛', title: 'Sữa tươi & Latte', sub: 'Tùy chọn Sữa tươi · Sữa gấu (+3k) · Oatside (+3k) thơm ngậy' },
+      { id: 'kemtopping', name: 'Kèm Topping', icon: '🍮', title: 'Đồ uống kèm Topping', sub: 'Trà sữa & sữa tươi phối sẵn topping đặc trưng nhà Ú Ụ' },
+      { id: 'tra', name: 'Trà mộc', icon: '🍃', title: 'Trà nguyên chất thanh mát', sub: 'Lá trà tươi chọn lọc, ủ lạnh thanh tao · có bản kem cheese béo mịn' },
       { id: 'traitraicay', name: 'Trái cây', icon: '🍊', title: 'Trà trái cây tươi mát', sub: 'Trái cây tự nhiên nhiệt đới ngọt ngào sảng khoái mát lạnh' },
-      { id: 'topping', name: 'Topping', icon: '✨', title: 'Topping tươi ngon', sub: 'Topping được chọn lọc kỹ lưỡng, tươi ngon mỗi ngày' }
+      { id: 'milodam', name: 'Milo dầm', icon: '🍫', title: 'Milo dầm full topping', sub: 'Milo đậm đà kèm tc đen, tc hoàng kim, khúc bạch, bánh quế, bánh milo, pudding' },
+      { id: 'soda', name: 'Soda', icon: '🫧', title: 'Soda giải nhiệt', sub: 'Soda mát lạnh sảng khoái phối mứt trái cây tươi' },
+      { id: 'topping', name: 'Topping', icon: '✨', title: 'Topping tươi ngon', sub: '24 loại topping tự làm mỗi ngày, tươi ngon chọn lọc kỹ lưỡng' }
     ],
     items: [
-      { id: 'ts01', ten: 'Ú ụ full topping', nhom: 'trasua', giaM: 30000, giaL: 38000, note: 'M 30-32 / L 38-40 tùy topping' },
+      { id: 'ts01', ten: 'Ú ụ Fulltopping', nhom: 'trasua', giaM: 32000, giaL: 42000 },
       { id: 'ts02', ten: 'Trà sữa truyền thống', nhom: 'trasua', giaM: 18000, giaL: 22000 },
       { id: 'ts03', ten: 'Trà sữa thái xanh', nhom: 'trasua', giaM: 18000, giaL: 22000 },
       { id: 'ts04', ten: 'Trà sữa thái đỏ', nhom: 'trasua', giaM: 18000, giaL: 22000 },
       { id: 'ts05', ten: 'Trà sữa khoai môn', nhom: 'trasua', giaM: 18000, giaL: 22000 },
-      { id: 'ts06', ten: 'Trà sữa olong lài', nhom: 'trasua', giaM: 20000, giaL: 25000 },
-      { id: 'ts07', ten: 'Trà sữa chocomint', nhom: 'trasua', giaM: 20000, giaL: 25000 },
-      { id: 'ts08', ten: 'Trà sữa socola', nhom: 'trasua', giaM: 20000, giaL: 25000 },
       { id: 'ts09', ten: 'Trà sữa gạo rang', nhom: 'trasua', giaM: 20000, giaL: 25000 },
-      { id: 'st01', ten: 'Sữa tươi cf sương sáo', nhom: 'suatuoi', giaM: 25000, giaL: 30000 },
-      { id: 'st02', ten: 'Sữa tươi tc đường đen', nhom: 'suatuoi', giaM: 25000, giaL: 30000 },
-      { id: 'st03', ten: 'Matcha latte', nhom: 'suatuoi', giaM: 27000, giaL: 32000 },
-      { id: 'st04', ten: 'Khoai môn latte', nhom: 'suatuoi', giaM: 27000, giaL: 32000 },
-      { id: 'st05', ten: 'Cacao latte', nhom: 'suatuoi', giaM: 27000, giaL: 32000 },
+      { id: 'ts06', ten: 'Trà sữa olong lài', nhom: 'trasua', giaM: 20000, giaL: 25000 },
+      { id: 'ts08', ten: 'Trà sữa socola', nhom: 'trasua', giaM: 20000, giaL: 25000 },
+      { id: 'ts07', ten: 'Trà sữa chocomint', nhom: 'trasua', giaM: 20000, giaL: 25000 },
+      { id: 'ts10', ten: 'Lài sữa', nhom: 'trasua', giaM: 20000, giaL: 25000 },
+      { id: 'st02', ten: 'Sữa tươi tc đường đen', nhom: 'suatuoi', giaM: 25000, giaL: 30000, hasMilkOption: true },
+      { id: 'st01', ten: 'Sữa tươi cf sương sáo', nhom: 'suatuoi', giaM: 25000, giaL: 30000, hasMilkOption: true },
+      { id: 'st03', ten: 'Matcha latte', nhom: 'suatuoi', giaM: 27000, giaL: 32000, hasMilkOption: true },
+      { id: 'st06', ten: 'Matcha latte cacao', nhom: 'suatuoi', giaM: 30000, giaL: 35000, hasMilkOption: true },
+      { id: 'st07', ten: 'Matcha latte dâu', nhom: 'suatuoi', giaM: 32000, giaL: 37000, hasMilkOption: true },
+      { id: 'st05', ten: 'Cacao latte', nhom: 'suatuoi', giaM: 27000, giaL: 32000, hasMilkOption: true },
+      { id: 'st08', ten: 'Cacao latte bạc hà', nhom: 'suatuoi', giaM: 30000, giaL: 35000, hasMilkOption: true },
+      { id: 'st04', ten: 'Khoai môn latte', nhom: 'suatuoi', giaM: 27000, giaL: 32000, hasMilkOption: true },
+      { id: 'kt01', ten: 'Lài sữa xoài hoàng kim', nhom: 'kemtopping', giaM: 30000, giaL: 38000 },
+      { id: 'kt02', ten: 'Olong lài xoài hoàng kim', nhom: 'kemtopping', giaM: 30000, giaL: 38000 },
+      { id: 'kt03', ten: 'Sữa dâu sấy', nhom: 'kemtopping', giaM: 35000, giaL: 40000 },
+      { id: 'kt04', ten: 'Trà sữa khoai môn tươi', nhom: 'kemtopping', giaM: 27000, giaL: 35000 },
+      { id: 'kt05', ten: 'Sữa tươi khoai môn tươi', nhom: 'kemtopping', giaM: 27000, giaL: 35000 },
+      { id: 'kt06', ten: 'Trà sữa full khúc bạch', nhom: 'kemtopping', giaM: 33000, giaL: 38000 },
+      { id: 'kt07', ten: 'Trà sữa kem trứng', nhom: 'kemtopping', giaM: 27000, giaL: 43000 },
+      { id: 'kt08', ten: 'Trà sữa phomai mặn', nhom: 'kemtopping', giaM: 30000, giaL: 38000 },
       { id: 'tr01', ten: 'Hồng trà', nhom: 'tra', giaM: 12000, giaL: 17000 },
       { id: 'tr02', ten: 'Hồng trà tắc', nhom: 'tra', giaM: 12000, giaL: 17000 },
-      { id: 'tr03', ten: 'Trà tắc thái xanh', nhom: 'tra', giaM: 12000, giaL: 17000 },
-      { id: 'tr04', ten: 'Lục trà lài', nhom: 'tra', giaM: 12000, giaL: 17000 },
+      { id: 'tr04', ten: 'Lục trà', nhom: 'tra', giaM: 12000, giaL: 17000 },
       { id: 'tr05', ten: 'Lục trà tắc', nhom: 'tra', giaM: 12000, giaL: 17000 },
-      { id: 'tc01', ten: 'Trà ổi hồng', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
+      { id: 'tr03', ten: 'Trà tắc thái xanh', nhom: 'tra', giaM: 12000, giaL: 17000 },
+      { id: 'tc06', ten: 'Trà tắc xí muội', nhom: 'tra', giaM: 15000, giaL: 20000 },
+      { id: 'tr06', ten: 'Hồng trà kem cheese', nhom: 'tra', giaM: 18000, giaL: 25000 },
+      { id: 'tr07', ten: 'Lục trà kem cheese', nhom: 'tra', giaM: 18000, giaL: 25000 },
+      { id: 'tc05', ten: 'Trà nhiệt đới', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
+      { id: 'tc04', ten: 'Trà xoài chanh dây', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
+      { id: 'tc10', ten: 'Trà atiso đỏ', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
+      { id: 'tc08', ten: 'Trà dâu', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
       { id: 'tc02', ten: 'Trà đào', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
       { id: 'tc03', ten: 'Trà vải', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
-      { id: 'tc04', ten: 'Trà xoài chanh dây', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
-      { id: 'tc05', ten: 'Trà nhiệt đới', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
-      { id: 'tc06', ten: 'Trà tắc xí muội', nhom: 'traitraicay', giaM: 15000, giaL: 20000 },
+      { id: 'tc11', ten: 'Trà nhãn', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
+      { id: 'tc01', ten: 'Trà ổi hồng', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
       { id: 'tc07', ten: 'Trà dưa lưới', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
-      { id: 'tc08', ten: 'Trà dâu', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
-      { id: 'tc09', ten: 'Trà đặc thơm (dứa)', nhom: 'traitraicay', giaM: 27000, giaL: 32000 }
+      { id: 'tc12', ten: 'Trà mãng cầu', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
+      { id: 'tc13', ten: 'Trà việt quất', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
+      { id: 'tc09', ten: 'Trà đác thơm', nhom: 'traitraicay', giaM: 25000, giaL: 30000 },
+      { id: 'tc14', ten: 'Trà nho (theo mùa)', nhom: 'traitraicay', giaM: 30000, giaL: 35000 },
+      { id: 'md01', ten: 'Milo dầm', nhom: 'milodam', giaM: 25000, giaL: 0, note: 'tc đen, tc hoàng kim, khúc bạch, bánh quế, bánh milo, pudding' },
+      { id: 'sd01', ten: 'Soda chanh', nhom: 'soda', giaM: 22000, giaL: 27000 },
+      { id: 'sd02', ten: 'Soda dâu', nhom: 'soda', giaM: 22000, giaL: 27000 },
+      { id: 'sd03', ten: 'Soda việt quất', nhom: 'soda', giaM: 22000, giaL: 27000 },
+      { id: 'sd04', ten: 'Soda blue', nhom: 'soda', giaM: 22000, giaL: 27000 },
+      { id: 'sd05', ten: 'Soda xoài', nhom: 'soda', giaM: 22000, giaL: 27000 }
     ],
     toppings: [
       { id: 'tp01', ten: 'Trân châu dừa', nhom: 'topping', gia: 6000 },
@@ -67,15 +97,21 @@
       { id: 'tp08', ten: 'Rau câu phô mai', nhom: 'topping', gia: 6000, note: '6k/4 viên' },
       { id: 'tp09', ten: 'Pudding socola', nhom: 'topping', gia: 5000 },
       { id: 'tp10', ten: 'Pudding trứng', nhom: 'topping', gia: 5000 },
-      { id: 'tp11', ten: 'Khúc bạch tảng', nhom: 'topping', gia: 5000, note: '5k/3 viên' },
+      { id: 'tp11', ten: 'Rau câu tầng', nhom: 'topping', gia: 5000, note: '5k/3 viên' },
       { id: 'tp12', ten: 'Khúc bạch', nhom: 'topping', gia: 6000, note: '6k/3 viên' },
-      { id: 'tp13', ten: 'Khúc bạch bảy màu', nhom: 'topping', gia: 6000 },
+      { id: 'tp13', ten: 'Khúc bạch tầng', nhom: 'topping', gia: 6000, note: '6k/3 viên' },
       { id: 'tp14', ten: 'Khúc bạch donut', nhom: 'topping', gia: 14000 },
-      { id: 'tp15', ten: 'Khúc bạch chân mèo', nhom: 'topping', gia: 6000, note: '4k/6k/8k — mặc định 6k' },
-      { id: 'tp16', ten: 'Khúc bạch jerry', nhom: 'topping', gia: 6000, note: '6k/8k — mặc định 6k' },
+      { id: 'tp15', ten: 'Khúc bạch chân mèo', nhom: 'topping', gia: 6000, note: '6k/8k — mặc định 6k' },
+      { id: 'tp16', ten: 'Khúc bạch jerry', nhom: 'topping', gia: 7000, note: '7k/10k — mặc định 7k' },
       { id: 'tp17', ten: 'Kem trứng', nhom: 'topping', gia: 6000 },
       { id: 'tp18', ten: 'Kem cheese', nhom: 'topping', gia: 6000 },
-      { id: 'tp19', ten: 'Khoai môn tươi', nhom: 'topping', gia: 6000 }
+      { id: 'tp19', ten: 'Khoai môn tươi', nhom: 'topping', gia: 6000 },
+      { id: 'tp20', ten: 'Bánh flan nhỏ', nhom: 'topping', gia: 7000 },
+      { id: 'tp21', ten: 'Bánh flan lớn', nhom: 'topping', gia: 15000 },
+      { id: 'tp22', ten: 'Trân châu olong', nhom: 'topping', gia: 6000 },
+      { id: 'tp23', ten: 'Khoai môn', nhom: 'topping', gia: 6000 },
+      { id: 'tp24', ten: 'Khúc bạch hình', nhom: 'topping', gia: 6000, note: '6k/8k/14k/20k — mặc định 6k' },
+      { id: 'tp25', ten: 'Phomai mặn', nhom: 'topping', gia: 7000 }
     ]
   };
 
@@ -154,8 +190,13 @@
   };
 
   var BUILTIN_STORES = [ STORE_UU, STORE_VUATRON ];
-  var STORE_UU_ITEMS_DEFAULT = (STORE_UU.items || []).slice();
-  var STORE_UU_TOPPINGS_DEFAULT = (STORE_UU.toppings || []).slice();
+  var STORE_UU_CATEGORIES_DEFAULT = JSON.parse(JSON.stringify(STORE_UU.categories || []));
+  var STORE_UU_ITEMS_DEFAULT = JSON.parse(JSON.stringify(STORE_UU.items || []));
+  var STORE_UU_TOPPINGS_DEFAULT = JSON.parse(JSON.stringify(STORE_UU.toppings || []));
+  var UU_BUILTIN_ID_SET = {};
+  STORE_UU_CATEGORIES_DEFAULT.forEach(function (c) { UU_BUILTIN_ID_SET['cat:' + c.id] = 1; });
+  STORE_UU_ITEMS_DEFAULT.forEach(function (it) { UU_BUILTIN_ID_SET[it.id] = 1; });
+  STORE_UU_TOPPINGS_DEFAULT.forEach(function (tp) { UU_BUILTIN_ID_SET[tp.id] = 1; });
   var currentStore = STORE_UU;
   var MENU = (STORE_UU.items || []).concat(STORE_UU.toppings || []);
   var cart = [];
@@ -203,11 +244,24 @@
     }
 
     if (store.id === 'uu-milktea') {
+      if (!store.menuVersion || store.menuVersion < UU_MENU_VERSION) {
+        // Nâng cấp menu gốc lên v2, giữ lại món/topping/danh mục người dùng tự thêm
+        var keepItems = (store.items || []).filter(function (it) { return it && it.id && !UU_BUILTIN_ID_SET[it.id]; });
+        var keepToppings = (store.toppings || []).filter(function (tp) { return tp && tp.id && !UU_BUILTIN_ID_SET[tp.id]; });
+        var keepCats = (store.categories || []).filter(function (c) { return c && c.id && !UU_BUILTIN_ID_SET['cat:' + c.id]; });
+        store.categories = STORE_UU_CATEGORIES_DEFAULT.map(function (c) { return Object.assign({}, c); }).concat(keepCats);
+        store.items = STORE_UU_ITEMS_DEFAULT.map(function (it) { return Object.assign({}, it); }).concat(keepItems);
+        store.toppings = STORE_UU_TOPPINGS_DEFAULT.map(function (tp) { return Object.assign({}, tp); }).concat(keepToppings);
+        store.menuVersion = UU_MENU_VERSION;
+      }
       if (!store.items.length && typeof STORE_UU_ITEMS_DEFAULT !== 'undefined') {
-        store.items = STORE_UU_ITEMS_DEFAULT.slice();
+        store.items = STORE_UU_ITEMS_DEFAULT.map(function (it) { return Object.assign({}, it); });
       }
       if (!store.toppings.length && typeof STORE_UU_TOPPINGS_DEFAULT !== 'undefined') {
-        store.toppings = STORE_UU_TOPPINGS_DEFAULT.slice();
+        store.toppings = STORE_UU_TOPPINGS_DEFAULT.map(function (tp) { return Object.assign({}, tp); });
+      }
+      if (!store.categories.length && typeof STORE_UU_CATEGORIES_DEFAULT !== 'undefined') {
+        store.categories = STORE_UU_CATEGORIES_DEFAULT.map(function (c) { return Object.assign({}, c); });
       }
       store.options = Object.assign({ hasSize: true, hasSugar: true, hasIce: true, hasToppings: true }, store.options || {});
       store.options.hasToppings = true;
@@ -720,6 +774,15 @@
     if (id === 'traitraicay' || name.indexOf('trái cây') !== -1 || name.indexOf('nước') !== -1 || ic === '🍊' || ic === '🥤') {
       return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 5V2"/><path d="M12 5c2-1 4-1 6 0"/></svg>';
     }
+    if (id === 'kemtopping' || name.indexOf('kèm topping') !== -1 || ic === '🍮') {
+      return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14a1 1 0 0 1 1 1v1H4v-1a1 1 0 0 1 1-1z"/><path d="M4 12v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 10V6"/><circle cx="12" cy="4.5" r="1.5"/></svg>';
+    }
+    if (id === 'milodam' || name.indexOf('milo') !== -1 || ic === '🍫') {
+      return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14"/><path d="M17 5v14"/><path d="M3 12h18"/></svg>';
+    }
+    if (id === 'soda' || name.indexOf('soda') !== -1 || ic === '🫧') {
+      return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l-1.2 13.2a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 7z"/><path d="M6 4h12"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="15" r="1"/><circle cx="12" cy="18" r="1"/></svg>';
+    }
     if (id === 'topping' || name.indexOf('topping') !== -1 || ic === '✨') {
       return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.6L20 10l-4.2 4 1.2 5.8-5-3-5 3 1.2-5.8L4 10l5.6-2.4L12 2z"/></svg>';
     }
@@ -920,7 +983,7 @@
   var CAT_INFO = {
     'topping': {
       title: 'Topping tươi ngon',
-      sub: 'Topping được chọn lọc kỹ lưỡng, tươi ngon mỗi ngày'
+      sub: '24 loại topping tự làm mỗi ngày, tươi ngon chọn lọc kỹ lưỡng'
     },
     'trasua': {
       title: 'Trà sữa đậm vị',
@@ -928,15 +991,27 @@
     },
     'suatuoi': {
       title: 'Sữa tươi & Latte',
-      sub: 'Sữa tươi thanh trùng Đà Lạt nguyên chất thơm ngậy dinh dưỡng'
+      sub: 'Tùy chọn Sữa tươi · Sữa gấu (+3k) · Oatside (+3k) thơm ngậy'
+    },
+    'kemtopping': {
+      title: 'Đồ uống kèm Topping',
+      sub: 'Trà sữa & sữa tươi phối sẵn topping đặc trưng nhà Ú Ụ'
     },
     'tra': {
       title: 'Trà nguyên chất thanh mát',
-      sub: 'Lá trà tươi chọn lọc, ủ lạnh giữ trọn vị thanh tao tự nhiên'
+      sub: 'Lá trà tươi chọn lọc, ủ lạnh thanh tao · có bản kem cheese béo mịn'
     },
     'traitraicay': {
       title: 'Trà trái cây tươi mát',
       sub: 'Trái cây tự nhiên nhiệt đới ngọt ngào sảng khoái mát lạnh'
+    },
+    'milodam': {
+      title: 'Milo dầm full topping',
+      sub: 'Milo đậm đà kèm tc đen, tc hoàng kim, khúc bạch, bánh quế, bánh milo, pudding'
+    },
+    'soda': {
+      title: 'Soda giải nhiệt',
+      sub: 'Soda mát lạnh sảng khoái phối mứt trái cây tươi'
     }
   };
 
@@ -987,6 +1062,13 @@
     'tp17': 'assets/img/toppings/opt/kem-trung.webp',
     'tp18': 'assets/img/toppings/opt/kem-cheese.webp',
     'tp19': 'assets/img/toppings/opt/khoai-mon-tuoi.webp'
+    // TODO: bỏ comment sau khi tạo ảnh AI
+    // 'tp20': 'assets/img/toppings/opt/banh-flan-nho.webp',
+    // 'tp21': 'assets/img/toppings/opt/banh-flan-lon.webp',
+    // 'tp22': 'assets/img/toppings/opt/tc-olong.webp',
+    // 'tp23': 'assets/img/toppings/opt/khoai-mon.webp',
+    // 'tp24': 'assets/img/toppings/opt/khuc-bach-hinh.webp',
+    // 'tp25': 'assets/img/toppings/opt/phomai-man.webp'
   };
 
   var PRODUCT_IMGS = {
@@ -1018,6 +1100,32 @@
     'tc07': 'assets/img/products/26._Trà_dưa_lưới_v3_20261014152238.jpg',
     'tc08': 'assets/img/products/27._Trà_dâu_v3_20261014152238.jpg',
     'tc09': 'assets/img/products/28._Trà_đắc_thơm_v3_20261014152238.jpg',
+    'ts10': 'assets/img/products/lai-sua.webp',
+    'st06': 'assets/img/products/matcha-latte-cacao.webp',
+    'st07': 'assets/img/products/matcha-latte-dau.webp',
+    'st08': 'assets/img/products/cacao-latte-bac-ha.webp',
+    'kt01': 'assets/img/products/lai-sua-xoai-hoang-kim.webp',
+    'kt02': 'assets/img/products/olong-lai-xoai-hoang-kim.webp',
+    'kt03': 'assets/img/products/sua-dau-say.webp',
+    'kt04': 'assets/img/products/tra-sua-khoai-mon-tuoi.webp',
+    'kt05': 'assets/img/products/sua-tuoi-khoai-mon-tuoi.webp',
+    'kt06': 'assets/img/products/tra-sua-full-khuc-bach.webp',
+    'kt07': 'assets/img/products/tra-sua-kem-trung.webp',
+    // TODO: bỏ comment sau khi tạo ảnh AI
+    // 'kt08': 'assets/img/products/tra-sua-phomai-man.webp',
+    // 'tr06': 'assets/img/products/hong-tra-kem-cheese.webp',
+    // 'tr07': 'assets/img/products/luc-tra-kem-cheese.webp',
+    // 'tc10': 'assets/img/products/tra-atiso-do.webp',
+    // 'tc11': 'assets/img/products/tra-nhan.webp',
+    // 'tc12': 'assets/img/products/tra-mang-cau.webp',
+    // 'tc13': 'assets/img/products/tra-viet-quat.webp',
+    // 'tc14': 'assets/img/products/tra-nho.webp',
+    // 'md01': 'assets/img/products/milo-dam.webp',
+    // 'sd01': 'assets/img/products/soda-chanh.webp',
+    // 'sd02': 'assets/img/products/soda-dau.webp',
+    // 'sd03': 'assets/img/products/soda-viet-quat.webp',
+    // 'sd04': 'assets/img/products/soda-blue.webp',
+    // 'sd05': 'assets/img/products/soda-xoai.webp',
     'vt01': 'assets/img/vua-tron/mi-quang.webp',
     'vt02': 'assets/img/vua-tron/bun-nuoc-tuong.webp',
     'vt03': 'assets/img/vua-tron/bun-mam-nem.webp',
@@ -1343,6 +1451,9 @@
   function shortOptText(c) {
     var p = [];
     if (c.size !== 'TP') {
+      if (c.milk && c.milk !== 'Sữa tươi') {
+        p.push(c.milk);
+      }
       if (c.sugar && c.sugar !== '100%') {
         if (c.sugar === 'Không đường') {
           p.push('Không đường');
@@ -1532,6 +1643,7 @@
     c.ucolor = c.ucolor || myUcolor;
     c.sugar = c.sugar || '100%';
     c.ice = c.ice || 'Nhiều đá';
+    c.milk = c.milk || '';
     c.note = c.note || '';
     c.qty = Math.max(1, Number(c.qty) || 1);
     if (!c.lid) c.lid = newLid();
@@ -5218,6 +5330,9 @@
       } else {
         priceHtml = fmt(m.giaM || m.gia || 0) + (m.note ? ' <span class="subnote">(' + esc(m.note) + ')</span>' : '');
       }
+      if (itemHasMilkOption(m)) {
+        priceHtml += ' <span class="subnote">(Sữa gấu / Oatside +3k)</span>';
+      }
       var btnLabel = isTopping ? '+ Thêm món' : '+ Chọn món';
 
       var itemImg = resolveItemImg(m, isTopping);
@@ -5277,6 +5392,16 @@
   var curSelectedSugar = '100%';
   var curSelectedIce = 'Nhiều đá';
   var curSelectedToppings = []; // [{id, name, price, qty}]
+  var curSelectedMilk = 'Sữa tươi';
+  var curSelectedMilkExtra = 0;
+
+  var MILK_EXTRA_PRICE = 3000;
+  function itemHasMilkOption(menuItem) {
+    return !!(menuItem && menuItem.nhom !== 'topping' && (
+      menuItem.hasMilkOption ||
+      (currentStore && currentStore.id === 'uu-milktea' && menuItem.nhom === 'suatuoi')
+    ));
+  }
 
   function openItemCustomizer(menuItem, cartLine, isToppingOnly) {
     if (isCartLocked()) {
@@ -5309,6 +5434,8 @@
       curSelectedSugar = cartLine.sugar || '100%';
       curSelectedIce = cartLine.ice || 'Nhiều đá';
       curSelectedToppings = (cartLine.toppings || []).map(function (t) { return Object.assign({}, t); });
+      curSelectedMilk = cartLine.milk || 'Sữa tươi';
+      curSelectedMilkExtra = (curSelectedMilk === 'Sữa gấu' || curSelectedMilk === 'Oatside') ? MILK_EXTRA_PRICE : 0;
       drinker.value = cartLine.uname || cartLine.owner || myUname;
       note.value = cartLine.note || '';
       btnConfirm.textContent = 'Cập nhật món này';
@@ -5319,6 +5446,8 @@
       curSelectedSugar = '100%';
       curSelectedIce = 'Nhiều đá';
       curSelectedToppings = [];
+      curSelectedMilk = 'Sữa tươi';
+      curSelectedMilkExtra = 0;
       drinker.value = myUname;
       note.value = '';
       btnConfirm.textContent = 'Thêm vào bill nhóm';
@@ -5357,14 +5486,16 @@
           ];
         }
         sizeGrp.innerHTML = '';
+        var milkExtraNow = itemHasMilkOption(menuItem) ? curSelectedMilkExtra : 0;
         sizeOptions.forEach(function (so) {
           var card = document.createElement('button');
           card.type = 'button';
           card.className = 'size-card' + (curSelectedSize === so.id ? ' is-active' : '');
           card.dataset.size = so.id;
+          card.dataset.basePrice = so.price;
           card.innerHTML =
             '<span class="size-card-name">' + esc(so.label) + '</span>' +
-            '<span class="size-card-price">' + fmt(so.price) + '</span>';
+            '<span class="size-card-price">' + fmt(so.price + milkExtraNow) + '</span>';
           card.onclick = function () {
             curSelectedSize = so.id;
             sizeGrp.querySelectorAll('.size-card').forEach(function (x) { x.classList.remove('is-active'); });
@@ -5376,6 +5507,18 @@
       } else {
         secSize.style.display = 'none';
         curSelectedSize = 'M';
+      }
+    }
+
+    // Hide/show milk base (chỉ nhóm Sữa tươi)
+    var secMilk = $('custMilkSection');
+    if (secMilk) {
+      var showMilk = !hideOptions && itemHasMilkOption(menuItem);
+      secMilk.style.display = showMilk ? 'block' : 'none';
+      if (showMilk) {
+        document.querySelectorAll('#custMilkGroup .chip-btn').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.dataset.milk === curSelectedMilk);
+        });
       }
     }
 
@@ -5586,7 +5729,8 @@
     }
     var topSumVal = 0;
     curSelectedToppings.forEach(function (t) { topSumVal += (t.price || 0) * (t.qty || 1); });
-    var total = basePrice + topSumVal;
+    var milkExtraVal = itemHasMilkOption(it) ? curSelectedMilkExtra : 0;
+    var total = basePrice + topSumVal + milkExtraVal;
 
     var elPrice = $('modalItemPrice');
     if (elPrice) elPrice.textContent = fmt(total);
@@ -7714,6 +7858,14 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (j && j.menu && j.menu.length) {
+          var sheetHasV2 = j.menu.some(function (x) { return x.id === 'kt01' || x.id === 'sd01' || x.id === 'md01'; });
+          if (!sheetHasV2) {
+            // Sheet còn menu v1 cũ: giữ nguyên menu v2 mới trong code
+            var dotV2 = $('statusDot');
+            if (dotV2) dotV2.className = 'dot on';
+            if ($('statusText')) $('statusText').textContent = 'Đã nối Sheet (menu mới ' + MENU.length + ' món)';
+            return;
+          }
           MENU = j.menu;
           STORE_UU.items = j.menu.filter(function (x) { return x.nhom !== 'topping'; });
           STORE_UU.toppings = j.menu.filter(function (x) { return x.nhom === 'topping'; });
@@ -7748,6 +7900,8 @@
       items: cart.map(function (c) {
         var unit = lineUnit(c);
         var tp = topText(c);
+        var milkNote = (c.size !== 'TP' && c.milk && c.milk !== 'Sữa tươi') ? c.milk : '';
+        var fullNote = (milkNote && c.note) ? (milkNote + ' · ' + c.note) : (milkNote || c.note || '');
         return {
           id: c.id,
           ten: c.name,
@@ -7759,7 +7913,7 @@
           topping: tp,
           duong: c.size === 'TP' ? '' : (c.sugar || ''),
           da: c.size === 'TP' ? '' : (c.ice || ''),
-          ghi_chu: c.note || ''
+          ghi_chu: fullNote
         };
       })
     };
@@ -8840,6 +8994,7 @@
       category: storeCat,
       itemUnit: unitStr,
       isBuiltin: exStore ? !!exStore.isBuiltin : false,
+      menuVersion: (storeId === 'uu-milktea') ? UU_MENU_VERSION : (exStore && exStore.menuVersion),
       options: {
         hasSize: $('chkOptSize') ? $('chkOptSize').checked : false,
         hasSugar: $('chkOptSugar') ? $('chkOptSugar').checked : false,
@@ -9856,6 +10011,21 @@
     };
   });
 
+  document.querySelectorAll('#custMilkGroup .chip-btn').forEach(function (btn) {
+    btn.onclick = function () {
+      document.querySelectorAll('#custMilkGroup .chip-btn').forEach(function (x) { x.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      curSelectedMilk = btn.dataset.milk || 'Sữa tươi';
+      curSelectedMilkExtra = Number(btn.dataset.milkExtra || 0) || 0;
+      document.querySelectorAll('#custSizeGroup .size-card').forEach(function (card) {
+        var base = Number(card.dataset.basePrice || 0);
+        var priceEl = card.querySelector('.size-card-price');
+        if (priceEl) priceEl.textContent = fmt(base + curSelectedMilkExtra);
+      });
+      updateCustomizerPrice();
+    };
+  });
+
   document.querySelectorAll('#custIceGroup .chip-btn').forEach(function (btn) {
     btn.onclick = function () {
       document.querySelectorAll('#custIceGroup .chip-btn').forEach(function (x) { x.classList.remove('is-active'); });
@@ -9896,6 +10066,9 @@
           else if (curSelectedSize === 'L') curEditingLine.price = m.giaL || m.giaM;
           else curEditingLine.price = m.giaM;
         }
+        var editHasMilk = itemHasMilkOption(m);
+        if (editHasMilk) curEditingLine.price = (curEditingLine.price || 0) + curSelectedMilkExtra;
+        curEditingLine.milk = editHasMilk ? curSelectedMilk : '';
         curEditingLine.sugar = curSelectedSugar;
         curEditingLine.ice = curSelectedIce;
         curEditingLine.toppings = curSelectedToppings.map(function (t) { return Object.assign({}, t); });
@@ -9914,6 +10087,8 @@
           (curSelectedSize === 'XL') ? (curCustomItem.giaXL || curCustomItem.giaL || curCustomItem.giaM) :
           ((curSelectedSize === 'L') ? curCustomItem.giaL : curCustomItem.giaM)
         );
+        var newHasMilk = itemHasMilkOption(curCustomItem);
+        if (newHasMilk) price = (price || 0) + curSelectedMilkExtra;
         var newLineObj = {
           lid: newLid(),
           rev: 1,
@@ -9932,6 +10107,7 @@
           toppings: curSelectedToppings.map(function (t) { return Object.assign({}, t); }),
           sugar: isTp ? '' : curSelectedSugar,
           ice: isTp ? '' : curSelectedIce,
+          milk: newHasMilk ? curSelectedMilk : '',
           note: noteVal
         };
         cart.push(newLineObj);
