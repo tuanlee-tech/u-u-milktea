@@ -1,4 +1,4 @@
-const CACHE_NAME = 'office-order-pwa-v5';
+const CACHE_NAME = 'office-order-pwa-v6';
 const CORE_SHELL = [
   './',
   './index.html',
@@ -104,7 +104,9 @@ self.addEventListener('fetch', (event) => {
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
         .then((res) => {
-          if (res && res.ok) {
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          const isHtmlFallbackForAsset = pathname.startsWith('/assets/') && ct.includes('text/html');
+          if (res && res.ok && !isHtmlFallbackForAsset) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
           }

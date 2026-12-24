@@ -8613,6 +8613,92 @@
     renderStoreMenuBuilder();
   }
 
+  function createThumbUploadBox(itemObj, isTopping, onChanged) {
+    var resolvedImg = resolveItemImg(itemObj, isTopping);
+    var hasCustomImg = !!(itemObj.img && String(itemObj.img).trim());
+    var labelKind = isTopping ? 'topping' : 'món';
+
+    var thumbWrap = document.createElement('div');
+    thumbWrap.className = 'cat-item-thumb-wrap' + (resolvedImg ? ' has-img' : '');
+    thumbWrap.title = resolvedImg
+      ? 'Bấm hoặc kéo thả ảnh mới để đổi ảnh ' + labelKind + ' này'
+      : 'Bấm hoặc kéo thả ảnh từ máy để tải ảnh ' + labelKind + ' lên (tự nén WebP 1:1)';
+
+    var fileInp = document.createElement('input');
+    fileInp.type = 'file';
+    fileInp.accept = 'image/png,image/jpeg,image/webp';
+    fileInp.className = 'cat-item-file-input';
+    fileInp.hidden = true;
+
+    if (resolvedImg) {
+      thumbWrap.innerHTML =
+        '<img src="' + esc(resolvedImg) + '" alt="' + esc(itemObj.ten) + '" class="cat-item-thumb-img">' +
+        '<span class="cat-item-thumb-overlay">Đổi</span>';
+      if (hasCustomImg) {
+        var btnRmImg = document.createElement('button');
+        btnRmImg.type = 'button';
+        btnRmImg.className = 'cat-item-thumb-rm';
+        btnRmImg.title = 'Gỡ ảnh ' + labelKind + ' này';
+        btnRmImg.textContent = '×';
+        btnRmImg.onclick = function (e) {
+          e.stopPropagation();
+          if (isUploadedWorkerImgUrl(itemObj.img)) {
+            deleteUploadedImagesFromWorker([itemObj.img]);
+          }
+          delete itemObj.img;
+          onChanged();
+          showToast('Đã gỡ ảnh của ' + labelKind + ' "' + itemObj.ten + '"');
+        };
+        thumbWrap.appendChild(btnRmImg);
+      }
+    } else {
+      thumbWrap.innerHTML =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+    }
+
+    function handleImageFile(file) {
+      if (!file) return;
+      thumbWrap.classList.add('is-uploading');
+      uploadMenuItemImage(file, itemObj)
+        .then(function (res) {
+          itemObj.img = res.url;
+          thumbWrap.classList.remove('is-uploading');
+          onChanged();
+          showToast('✓ Đã tải ảnh cho "' + itemObj.ten + '" (' + Math.max(1, Math.round((res.size || 0) / 1024)) + 'KB)');
+        })
+        .catch(function (err) {
+          thumbWrap.classList.remove('is-uploading');
+          showToast('⚠️ ' + (err && err.message ? err.message : 'Lỗi tải ảnh lên'));
+        });
+    }
+
+    thumbWrap.onclick = function (e) {
+      if (e.target.closest('.cat-item-thumb-rm')) return;
+      fileInp.value = '';
+      fileInp.click();
+    };
+    fileInp.onchange = function () {
+      if (fileInp.files && fileInp.files[0]) {
+        handleImageFile(fileInp.files[0]);
+      }
+    };
+    thumbWrap.ondragover = function (e) {
+      e.preventDefault();
+      thumbWrap.classList.add('is-dragover');
+    };
+    thumbWrap.ondragleave = function () {
+      thumbWrap.classList.remove('is-dragover');
+    };
+    thumbWrap.ondrop = function (e) {
+      e.preventDefault();
+      thumbWrap.classList.remove('is-dragover');
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleImageFile(f);
+    };
+
+    return { thumbWrap: thumbWrap, fileInp: fileInp };
+  }
+
   function renderStoreMenuBuilder() {
     var container = $('storeCategoryCardsContainer');
     if (!container) return;
@@ -8692,87 +8778,10 @@
             pStr = fmt(it.giaM);
           }
 
-          var resolvedImg = resolveItemImg(it, false);
-          var hasCustomImg = !!(it.img && String(it.img).trim());
-
           // Ô thumbnail upload/kéo thả ảnh cho từng món
-          var thumbWrap = document.createElement('div');
-          thumbWrap.className = 'cat-item-thumb-wrap' + (resolvedImg ? ' has-img' : '');
-          thumbWrap.title = resolvedImg
-            ? 'Bấm hoặc kéo thả ảnh mới để đổi ảnh món này'
-            : 'Bấm hoặc kéo thả ảnh từ máy để tải ảnh món lên (tự nén WebP 1:1)';
-
-          var fileInp = document.createElement('input');
-          fileInp.type = 'file';
-          fileInp.accept = 'image/png,image/jpeg,image/webp';
-          fileInp.className = 'cat-item-file-input';
-          fileInp.hidden = true;
-
-          if (resolvedImg) {
-            thumbWrap.innerHTML =
-              '<img src="' + esc(resolvedImg) + '" alt="' + esc(it.ten) + '" class="cat-item-thumb-img">' +
-              '<span class="cat-item-thumb-overlay">Đổi</span>';
-            if (hasCustomImg) {
-              var btnRmImg = document.createElement('button');
-              btnRmImg.type = 'button';
-              btnRmImg.className = 'cat-item-thumb-rm';
-              btnRmImg.title = 'Gỡ ảnh món này';
-              btnRmImg.textContent = '×';
-              btnRmImg.onclick = function (e) {
-                e.stopPropagation();
-                if (isUploadedWorkerImgUrl(it.img)) {
-                  deleteUploadedImagesFromWorker([it.img]);
-                }
-                delete it.img;
-                renderStoreMenuBuilder();
-                showToast('Đã gỡ ảnh của món "' + it.ten + '"');
-              };
-              thumbWrap.appendChild(btnRmImg);
-            }
-          } else {
-            thumbWrap.innerHTML =
-              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
-          }
-
-          function handleItemImageFile(file) {
-            if (!file) return;
-            thumbWrap.classList.add('is-uploading');
-            uploadMenuItemImage(file, it)
-              .then(function (res) {
-                it.img = res.url;
-                thumbWrap.classList.remove('is-uploading');
-                renderStoreMenuBuilder();
-                showToast('✓ Đã tải ảnh cho "' + it.ten + '" (' + Math.max(1, Math.round((res.size || 0) / 1024)) + 'KB)');
-              })
-              .catch(function (err) {
-                thumbWrap.classList.remove('is-uploading');
-                showToast('⚠️ ' + (err && err.message ? err.message : 'Lỗi tải ảnh lên'));
-              });
-          }
-
-          thumbWrap.onclick = function (e) {
-            if (e.target.closest('.cat-item-thumb-rm')) return;
-            fileInp.value = '';
-            fileInp.click();
-          };
-          fileInp.onchange = function () {
-            if (fileInp.files && fileInp.files[0]) {
-              handleItemImageFile(fileInp.files[0]);
-            }
-          };
-          thumbWrap.ondragover = function (e) {
-            e.preventDefault();
-            thumbWrap.classList.add('is-dragover');
-          };
-          thumbWrap.ondragleave = function () {
-            thumbWrap.classList.remove('is-dragover');
-          };
-          thumbWrap.ondrop = function (e) {
-            e.preventDefault();
-            thumbWrap.classList.remove('is-dragover');
-            var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-            if (f) handleItemImageFile(f);
-          };
+          var thumbCtrl = createThumbUploadBox(it, false, renderStoreMenuBuilder);
+          var thumbWrap = thumbCtrl.thumbWrap;
+          var fileInp = thumbCtrl.fileInp;
 
           var nameEl = document.createElement('span');
           nameEl.className = 'cat-item-name';
@@ -8874,14 +8883,35 @@
     parsedStoreToppings.forEach(function (tp, idx) {
       var row = document.createElement('div');
       row.className = 'cat-item-row';
-      row.innerHTML =
-        '<span class="cat-item-name"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color:#0A7259;vertical-align:-1px;margin-right:4px;"><path d="M12 2l2.4 5.6L20 10l-4.2 4 1.2 5.8-5-3-5 3 1.2-5.8L4 10l5.6-2.4L12 2z"/></svg>' + esc(tp.ten) + '</span>' +
-        '<span class="cat-item-price">+' + fmt(tp.gia) + '</span>' +
-        '<button type="button" class="btn-del-item" title="Xóa topping này"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
-      row.querySelector('.btn-del-item').onclick = function () {
+
+      var thumbCtrl = createThumbUploadBox(tp, true, renderToppingsBuilder);
+
+      var nameEl = document.createElement('span');
+      nameEl.className = 'cat-item-name';
+      nameEl.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color:#0A7259;vertical-align:-1px;margin-right:4px;"><path d="M12 2l2.4 5.6L20 10l-4.2 4 1.2 5.8-5-3-5 3 1.2-5.8L4 10l5.6-2.4L12 2z"/></svg>' + esc(tp.ten);
+
+      var priceEl = document.createElement('span');
+      priceEl.className = 'cat-item-price';
+      priceEl.textContent = '+' + fmt(tp.gia);
+
+      var btnDelTop = document.createElement('button');
+      btnDelTop.type = 'button';
+      btnDelTop.className = 'btn-del-item';
+      btnDelTop.title = 'Xóa topping này';
+      btnDelTop.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      btnDelTop.onclick = function () {
+        if (tp.img && isUploadedWorkerImgUrl(tp.img)) {
+          deleteUploadedImagesFromWorker([tp.img]);
+        }
         parsedStoreToppings.splice(idx, 1);
         renderToppingsBuilder();
       };
+
+      row.appendChild(thumbCtrl.thumbWrap);
+      row.appendChild(thumbCtrl.fileInp);
+      row.appendChild(nameEl);
+      row.appendChild(priceEl);
+      row.appendChild(btnDelTop);
       topList.appendChild(row);
     });
   }
