@@ -1067,7 +1067,15 @@
     'tp16': 'assets/img/toppings/opt/khuc-bach-jerry.webp',
     'tp17': 'assets/img/toppings/opt/kem-trung.webp',
     'tp18': 'assets/img/toppings/opt/kem-cheese.webp',
-    'tp19': 'assets/img/toppings/opt/khoai-mon-tuoi.webp'
+    'tp19': 'assets/img/toppings/opt/khoai-mon-tuoi.webp',
+    // VANY JUICE toppings (skip Đổi Sữa Hạt & Đổi Sữa Gấu)
+    'vj_tp_kem_muoi': 'assets/img/vany-juice/topping-kem-muoi.webp',
+    'vj_tp_kem_pho_mai': 'assets/img/vany-juice/topping-kem-pho-mai.webp',
+    'vj_tp_kem_buon_me': 'assets/img/vany-juice/topping-kem-buon-me.webp',
+    'vj_tp_caramel': 'assets/img/vany-juice/topping-caramel.webp',
+    'vj_tp_suong_sao': 'assets/img/vany-juice/topping-thach-suong-sao.webp',
+    'vj_tp_vun_oreo': 'assets/img/vany-juice/topping-vun-oreo.webp',
+    'vj_tp_thach_ca_phe': 'assets/img/vany-juice/topping-thach-ca-phe.webp'
     // TODO: bỏ comment sau khi tạo ảnh AI
     // 'tp20': 'assets/img/toppings/opt/banh-flan-nho.webp',
     // 'tp21': 'assets/img/toppings/opt/banh-flan-lon.webp',
@@ -1147,7 +1155,104 @@
     'item_mwvu29ew_9': 'assets/img/banh-trang-34/tra-chanh.webp',
     'item_mwvu29ew_10': 'assets/img/banh-trang-34/cam-vat.webp',
     'item_mwvu29ew_11': 'assets/img/banh-trang-34/da-me.webp',
-    'item_mwvu29ew_12': 'assets/img/banh-trang-34/sting.webp'
+    'item_mwvu29ew_12': 'assets/img/banh-trang-34/sting.webp',
+    // VANY JUICE (96 món)
+    'vj_ep_cam': 'assets/img/vany-juice/ep-cam.webp',
+    'vj_ep_chanh_day': 'assets/img/vany-juice/ep-chanh-day.webp',
+    'vj_ep_oi': 'assets/img/vany-juice/ep-oi.webp',
+    'vj_ep_ca_rot': 'assets/img/vany-juice/ep-ca-rot.webp',
+    'vj_ep_dua_hau': 'assets/img/vany-juice/ep-dua-hau.webp',
+    'vj_ep_coc': 'assets/img/vany-juice/ep-coc.webp',
+    'vj_ep_thom': 'assets/img/vany-juice/ep-thom.webp',
+    'vj_ep_dua_luoi': 'assets/img/vany-juice/ep-dua-luoi.webp',
+    'vj_ep_le': 'assets/img/vany-juice/ep-le.webp',
+    'vj_ep_tao': 'assets/img/vany-juice/ep-tao.webp',
+    'vj_ep_can_tay': 'assets/img/vany-juice/ep-can-tay.webp',
+    'vj_ep_buoi': 'assets/img/vany-juice/ep-buoi.webp',
+    'vj_ep_luu': 'assets/img/vany-juice/ep-luu.webp',
+    'vj_ep_cam_thom': 'assets/img/vany-juice/ep-cam-thom.webp',
+    'vj_ep_cam_chanh_day': 'assets/img/vany-juice/ep-cam-chanh-day.webp',
+    'vj_ep_cam_tao': 'assets/img/vany-juice/ep-cam-tao.webp',
+    'vj_ep_cam_ca_rot': 'assets/img/vany-juice/ep-cam-ca-rot.webp',
+    'vj_ep_tao_oi': 'assets/img/vany-juice/ep-tao-oi.webp',
+    'vj_ep_dua_hau_dua_luoi': 'assets/img/vany-juice/ep-dua-hau-dua-luoi.webp',
+    'vj_ep_ca_rot_tao_thom': 'assets/img/vany-juice/ep-ca-rot-tao-thom.webp',
+    'vj_ep_tao_le': 'assets/img/vany-juice/ep-tao-le.webp',
+    'vj_ep_tao_thom': 'assets/img/vany-juice/ep-tao-thom.webp',
+    'vj_ep_tao_thom_can_tay': 'assets/img/vany-juice/detox-tao-thom-can-tay.webp',
+    'vj_ep_tao_le_can_tay': 'assets/img/vany-juice/detox-tao-le-can-tay.webp',
+    'vj_ep_tao_buoi_can_tay': 'assets/img/vany-juice/detox-tao-buoi-can-tay.webp',
+    'vj_ep_tao_can_tay': 'assets/img/vany-juice/detox-tao-can-tay.webp',
+    'vj_ep_tao_dau': 'assets/img/vany-juice/detox-tao-dau.webp',
+    'vj_ep_thom_can_tay': 'assets/img/vany-juice/detox-thom-can-tay.webp',
+    'vj_st_dau': 'assets/img/vany-juice/sinh-to-dau.webp',
+    'vj_st_bo': 'assets/img/vany-juice/sinh-to-bo.webp',
+    'vj_st_xoai': 'assets/img/vany-juice/sinh-to-xoai.webp',
+    'vj_st_mang_cau': 'assets/img/vany-juice/sinh-to-mang-cau.webp',
+    'vj_st_sapoche': 'assets/img/vany-juice/sinh-to-sapoche.webp',
+    'vj_st_sau_rieng': 'assets/img/vany-juice/sinh-to-sau-rieng.webp',
+    'vj_st_dua': 'assets/img/vany-juice/sinh-to-dua.webp',
+    'vj_st_dua_gang': 'assets/img/vany-juice/sinh-to-dua-gang.webp',
+    'vj_st_dau_chuoi': 'assets/img/vany-juice/sinh-to-dau-chuoi.webp',
+    'vj_st_mang_cau_dau': 'assets/img/vany-juice/sinh-to-mang-cau-dau.webp',
+    'vj_st_bo_chuoi': 'assets/img/vany-juice/sinh-to-bo-chuoi.webp',
+    'vj_st_bo_xoai': 'assets/img/vany-juice/sinh-to-bo-xoai.webp',
+    'vj_st_bo_dua': 'assets/img/vany-juice/sinh-to-bo-dua.webp',
+    'vj_st_bo_sau_rieng': 'assets/img/vany-juice/sinh-to-bo-sau-rieng.webp',
+    'vj_st_dua_cacao': 'assets/img/vany-juice/sinh-to-dua-cacao.webp',
+    'vj_sc_da': 'assets/img/vany-juice/sua-chua-da.webp',
+    'vj_sc_viet_quat': 'assets/img/vany-juice/sua-chua-lac-viet-quat.webp',
+    'vj_sc_dau': 'assets/img/vany-juice/sua-chua-lac-dau.webp',
+    'vj_sc_xoai': 'assets/img/vany-juice/sua-chua-lac-xoai.webp',
+    'vj_sc_dao': 'assets/img/vany-juice/sua-chua-lac-dao.webp',
+    'vj_sc_chanh_day': 'assets/img/vany-juice/sua-chua-lac-chanh-day.webp',
+    'vj_cf_espresso_den': 'assets/img/vany-juice/ca-phe-den-espresso.webp',
+    'vj_cf_americano_da': 'assets/img/vany-juice/americano-da.webp',
+    'vj_cf_coldbrew': 'assets/img/vany-juice/coldbrew.webp',
+    'vj_cf_coldbrew_chanh_vang': 'assets/img/vany-juice/coldbrew-chanh-vang.webp',
+    'vj_cf_espresso_sua': 'assets/img/vany-juice/ca-phe-sua-espresso.webp',
+    'vj_cf_bac_xiu_espresso': 'assets/img/vany-juice/bac-xiu-espresso.webp',
+    'vj_cf_kem_muoi_espresso': 'assets/img/vany-juice/ca-phe-kem-muoi-espresso.webp',
+    'vj_cf_phin_den': 'assets/img/vany-juice/phin-den.webp',
+    'vj_cf_phin_sua': 'assets/img/vany-juice/phin-sua.webp',
+    'vj_cf_bac_xiu_phin': 'assets/img/vany-juice/bac-xiu-phin.webp',
+    'vj_cf_phin_caramel_muoi': 'assets/img/vany-juice/phin-caramel-muoi.webp',
+    'vj_cf_phin_hanh_nhan': 'assets/img/vany-juice/phin-hanh-nhan.webp',
+    'vj_cf_phin_kem_deo_pho_mai': 'assets/img/vany-juice/phin-kem-deo-pho-mai.webp',
+    'vj_cf_phin_kem_muoi': 'assets/img/vany-juice/phin-kem-muoi.webp',
+    'vj_cf_phin_kem_deo_buon_me': 'assets/img/vany-juice/phin-kem-deo-buon-me.webp',
+    'vj_cf_sua_dua_suong_sao': 'assets/img/vany-juice/ca-phe-sua-dua-suong-sao.webp',
+    'vj_mc_latte': 'assets/img/vany-juice/matcha-latte.webp',
+    'vj_mc_oreo_kem_muoi': 'assets/img/vany-juice/matcha-oreo-kem-muoi.webp',
+    'vj_mc_dau': 'assets/img/vany-juice/matcha-dau.webp',
+    'vj_mc_xoai': 'assets/img/vany-juice/matcha-xoai.webp',
+    'vj_mc_viet_quat': 'assets/img/vany-juice/matcha-viet-quat.webp',
+    'vj_mc_chuoi': 'assets/img/vany-juice/matcha-chuoi.webp',
+    'vj_mc_kem_muoi': 'assets/img/vany-juice/matcha-kem-muoi.webp',
+    'vj_cc_latte': 'assets/img/vany-juice/cacao-latte.webp',
+    'vj_cc_bac_ha': 'assets/img/vany-juice/cacao-bac-ha.webp',
+    'vj_cc_ca_phe': 'assets/img/vany-juice/cacao-ca-phe.webp',
+    'vj_cc_kem_muoi': 'assets/img/vany-juice/cacao-kem-muoi.webp',
+    'vj_cc_oreo_kem_muoi': 'assets/img/vany-juice/cacao-oreo-kem-muoi.webp',
+    'vj_ts_tra_trai_cay': 'assets/img/vany-juice/tra-trai-cay-nhiet-doi.webp',
+    'vj_ts_tra_tac': 'assets/img/vany-juice/tra-tac.webp',
+    'vj_ts_tra_bi_dao': 'assets/img/vany-juice/tra-bi-dao-suong-sao-hat-chia.webp',
+    'vj_ts_soda_dau': 'assets/img/vany-juice/soda-dau.webp',
+    'vj_ts_soda_viet_quat': 'assets/img/vany-juice/soda-viet-quat.webp',
+    'vj_ts_soda_blue': 'assets/img/vany-juice/soda-blue.webp',
+    'vj_ts_rau_ma_duong': 'assets/img/vany-juice/rau-ma-duong.webp',
+    'vj_ts_rau_ma_dau_xanh': 'assets/img/vany-juice/rau-ma-dau-xanh.webp',
+    'vj_ts_rau_ma_sua': 'assets/img/vany-juice/rau-ma-sua.webp',
+    'vj_ts_nuoc_mia_tac': 'assets/img/vany-juice/nuoc-mia-tac.webp',
+    'vj_ts_nuoc_mia_sau_rieng': 'assets/img/vany-juice/nuoc-mia-sau-rieng.webp',
+    'vj_av_banh_goi': 'assets/img/vany-juice/banh-goi.webp',
+    'vj_av_banh_gio_full': 'assets/img/vany-juice/banh-gio-full-topping.webp',
+    'vj_av_banh_gio_khong': 'assets/img/vany-juice/banh-gio-khong-2-trung.webp',
+    'vj_av_chuoi_chien': 'assets/img/vany-juice/chuoi-chien.webp',
+    'vj_av_chuoi_chien_pho_mai': 'assets/img/vany-juice/chuoi-chien-pho-mai.webp',
+    'vj_av_banh_khoai_lang_sua_dua': 'assets/img/vany-juice/banh-khoai-lang-sua-dua.webp',
+    'vj_av_khoai_lang_chien': 'assets/img/vany-juice/khoai-lang-chien.webp',
+    'vj_av_khoai_mo_chien': 'assets/img/vany-juice/khoai-mo-chien.webp'
   };
 
   var PRODUCT_NAME_IMGS = {
@@ -2556,6 +2661,10 @@
       if (btnPlacedLbl) {
         btnPlacedLbl.textContent = placed ? '✓ Đã đặt · Mở lại' : 'Đã đặt hàng';
       }
+    }
+    var btnUndoSub = $('btnUndoOrderSubmitted');
+    if (btnUndoSub) {
+      btnUndoSub.hidden = !(assigned && amHost && submitted);
     }
     var hbActive = getHostBankInfo();
     if (btnMemberQr) {
@@ -4883,11 +4992,17 @@
       }
       renderPresenceBar();
     }
+    var wasSubBefore = isOrderSubmitted();
     var m = mergeWrap(wrap);
     if (m.changed) {
       applying = true;
       try {
+        if (wasSubBefore && !isOrderSubmitted()) {
+          activePayUrge = null;
+          stopPayUrgeAudio();
+        }
         writeInputs();
+        updateHostDropdownUI();
         renderCart();
         if (typeof renderSplitBillIfOpen === 'function') renderSplitBillIfOpen();
         if (typeof renderPayReminderPanel === 'function') {
@@ -5129,6 +5244,21 @@
             body: 'Mở bill để xem số tiền của bạn và quét QR thanh toán nhé!',
             tag: 'uu-finalized-' + orderCode
           });
+        }
+      } else if (d.type === 'order_reopened') {
+        if (!isCurrentHost()) {
+          if (!window._seenReopenIds) window._seenReopenIds = {};
+          var rid = d.reopenId || '';
+          if (!rid || !window._seenReopenIds[rid]) {
+            if (rid) window._seenReopenIds[rid] = 1;
+            var rHost = d.hostName || 'Đại diện';
+            showToast('↩ ' + rHost + ' đã mở lại chốt đơn! Bạn có thể đặt thêm hoặc sửa món nhé.');
+            activePayUrge = null;
+            stopPayUrgeAudio();
+            updateHostDropdownUI();
+            renderCart();
+            renderPayReminderPanel(false);
+          }
         }
       } else if (d.type === 'pay_confirmed') {
         triggerPayConfirmedAlert(d);
@@ -7927,7 +8057,107 @@
     };
   }
 
-  function saveOrder() {
+  var isSavingOrder = false;
+
+  function closeSaveConfirmModal() {
+    var m = $('saveConfirmModal');
+    if (m) m.hidden = true;
+  }
+
+  function openSaveConfirmModal() {
+    var m = $('saveConfirmModal');
+    if (!m) {
+      performSaveOrder();
+      return;
+    }
+    var t = totals();
+    var sp = (typeof computeBillSplit === 'function') ? computeBillSplit() : { people: [] };
+    var peopleCnt = (sp && Array.isArray(sp.people)) ? sp.people.length : 0;
+    var unitStr = (currentStore && currentStore.itemUnit) || 'món';
+    var storeTitle = (currentStore && currentStore.name) || 'Office Order';
+    if ($('saveConfirmStoreBill')) {
+      $('saveConfirmStoreBill').textContent = storeTitle + ' · #' + (orderCode || '');
+    }
+    if ($('saveConfirmCounts')) {
+      $('saveConfirmCounts').textContent = t.totalCups + ' ' + unitStr + ' · ' + peopleCnt + ' người';
+    }
+    if ($('saveConfirmSub')) $('saveConfirmSub').textContent = fmt(t.sub);
+    if ($('saveConfirmDisc')) $('saveConfirmDisc').textContent = t.disc > 0 ? ('−' + fmt(t.disc)) : '0đ';
+    if ($('saveConfirmShip')) $('saveConfirmShip').textContent = t.ship > 0 ? ('+' + fmt(t.ship)) : '0đ';
+    if ($('saveConfirmGrand')) $('saveConfirmGrand').textContent = fmt(t.grand);
+    m.hidden = false;
+  }
+
+  function closeUndoSubmitModal() {
+    var m = $('undoSubmitConfirmModal');
+    if (m) m.hidden = true;
+  }
+
+  function openUndoSubmitModal() {
+    if (!isOrderSubmitted()) {
+      showToast('Đơn hiện chưa chốt.');
+      return;
+    }
+    if (hasHostAssigned() && !isCurrentHost()) {
+      showToast('🔒 Chỉ Đại diện (' + (getHostName() || 'Host') + ') mới được hoàn tác chốt đơn!');
+      return;
+    }
+    var m = $('undoSubmitConfirmModal');
+    if (!m) {
+      performUndoOrderSubmitted();
+      return;
+    }
+    var warnEl = $('undoSubmitPaidWarn');
+    var warnTxt = $('undoSubmitPaidWarnText');
+    if (warnEl && warnTxt && typeof computeBillSplit === 'function') {
+      var sp = computeBillSplit();
+      var paidOrClaimed = (sp.people || []).filter(function (p) { return !p.isHost && (p.paid || p.claimed); });
+      if (paidOrClaimed.length > 0) {
+        warnEl.hidden = false;
+        warnTxt.textContent = 'Hiện đã có ' + paidOrClaimed.length + ' thành viên đã trả hoặc báo đã chuyển khoản. Trạng thái thanh toán vẫn được giữ nguyên — bạn nhớ kiểm tra lại số tiền sau khi chốt lại nhé.';
+      } else {
+        warnEl.hidden = true;
+        warnTxt.textContent = '';
+      }
+    }
+    m.hidden = false;
+  }
+
+  function performUndoOrderSubmitted() {
+    closeUndoSubmitModal();
+    if (!isOrderSubmitted()) return;
+    if (hasHostAssigned() && !isCurrentHost()) {
+      showToast('🔒 Chỉ Đại diện (' + (getHostName() || 'Host') + ') mới được hoàn tác chốt đơn!');
+      return;
+    }
+    setSyncedField('orderSubmitted', false);
+    setSyncedField('orderPlaced', false);
+    setSyncedField('savedDisc', null);
+    setSyncedField('savedShip', null);
+    activePayUrge = null;
+    stopPayUrgeAudio();
+    if ($('hostPayTracker')) $('hostPayTracker').hidden = true;
+
+    updateHostDropdownUI();
+    renderCart();
+    renderSplitBillIfOpen();
+    renderPayReminderPanel(false);
+    rtSend();
+    syncBillServerStateToSheet(false);
+    sendRoomEvent({
+      type: 'order_reopened',
+      reopenId: 'reo_' + clientId + '_' + Date.now(),
+      hostUid: getHostUid() || myUid,
+      hostName: getHostName() || myUname || 'Đại diện',
+      storeName: (currentStore && currentStore.name) || 'Office Order'
+    });
+    if ($('saveMsg')) {
+      $('saveMsg').textContent = '↩ Đã hoàn tác chốt đơn — mọi người có thể đặt thêm/sửa món.';
+    }
+    showToast('↩ Đã hoàn tác chốt đơn! Mọi người có thể tiếp tục chọn món.');
+  }
+
+  function requestSaveOrder() {
     if (!cart.length) {
       showToast('Bill trống, hãy chọn món trước!');
       return;
@@ -7936,6 +8166,35 @@
       showToast('🔒 Chỉ Đại diện (' + (getHostName() || 'Host') + ') mới được Chốt & Lưu Sheet!');
       return;
     }
+    if (isSavingOrder) {
+      showToast('Đang lưu đơn vào Sheet, vui lòng đợi chút…');
+      return;
+    }
+    if (isOrderSubmitted()) {
+      performSaveOrder();
+      return;
+    }
+    openSaveConfirmModal();
+  }
+
+  function saveOrder() {
+    requestSaveOrder();
+  }
+
+  function performSaveOrder() {
+    if (isSavingOrder) return;
+    if (!cart.length) {
+      showToast('Bill trống, hãy chọn món trước!');
+      return;
+    }
+    if (hasHostAssigned() && !isCurrentHost()) {
+      showToast('🔒 Chỉ Đại diện (' + (getHostName() || 'Host') + ') mới được Chốt & Lưu Sheet!');
+      return;
+    }
+    isSavingOrder = true;
+    var btnConfirmSave = $('btnConfirmSaveOrder');
+    if (btnConfirmSave) btnConfirmSave.disabled = true;
+
     var wasAlreadySubmitted = isOrderSubmitted();
     var order = buildOrder();
     var url = api();
@@ -8011,6 +8270,10 @@
       .catch(function () {
         if ($('saveMsg')) $('saveMsg').textContent = 'Mạng lỗi — đơn đã lưu trên máy.';
         showToast('Đã lưu local. Kiểm tra kết nối Sheet sau!');
+      })
+      .then(function () {
+        isSavingOrder = false;
+        if (btnConfirmSave) btnConfirmSave.disabled = false;
       });
   }
 
@@ -10445,7 +10708,11 @@
   }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if ($('donateConfirmModal') && !$('donateConfirmModal').hidden) {
+      if ($('saveConfirmModal') && !$('saveConfirmModal').hidden) {
+        closeSaveConfirmModal();
+      } else if ($('undoSubmitConfirmModal') && !$('undoSubmitConfirmModal').hidden) {
+        closeUndoSubmitModal();
+      } else if ($('donateConfirmModal') && !$('donateConfirmModal').hidden) {
         closeDonateConfirmModal();
       } else if ($('qrZoomModal') && !$('qrZoomModal').hidden) {
         closeQrZoomModal();
@@ -10455,6 +10722,28 @@
 
   // Hối chốt đơn tính tiền (Member → Đại diện) & Đánh dấu Đã đặt hàng (Đại diện)
   if ($('btnToggleOrderPlaced')) $('btnToggleOrderPlaced').onclick = toggleOrderPlaced;
+  if ($('btnUndoOrderSubmitted')) $('btnUndoOrderSubmitted').onclick = openUndoSubmitModal;
+  if ($('btnCloseSaveConfirmModal')) $('btnCloseSaveConfirmModal').onclick = closeSaveConfirmModal;
+  if ($('btnCancelSaveConfirm')) $('btnCancelSaveConfirm').onclick = closeSaveConfirmModal;
+  if ($('btnConfirmSaveOrder')) {
+    $('btnConfirmSaveOrder').onclick = function () {
+      closeSaveConfirmModal();
+      performSaveOrder();
+    };
+  }
+  if ($('saveConfirmModal')) {
+    $('saveConfirmModal').onclick = function (e) {
+      if (e.target === $('saveConfirmModal')) closeSaveConfirmModal();
+    };
+  }
+  if ($('btnCloseUndoSubmitModal')) $('btnCloseUndoSubmitModal').onclick = closeUndoSubmitModal;
+  if ($('btnCancelUndoSubmit')) $('btnCancelUndoSubmit').onclick = closeUndoSubmitModal;
+  if ($('btnConfirmUndoSubmit')) $('btnConfirmUndoSubmit').onclick = performUndoOrderSubmitted;
+  if ($('undoSubmitConfirmModal')) {
+    $('undoSubmitConfirmModal').onclick = function (e) {
+      if (e.target === $('undoSubmitConfirmModal')) closeUndoSubmitModal();
+    };
+  }
   if ($('btnUrgeFinalize')) $('btnUrgeFinalize').onclick = sendUrgeFinalizeOrder;
   if ($('btnHostFinalizeNow')) {
     $('btnHostFinalizeNow').onclick = function () {

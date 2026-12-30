@@ -18,7 +18,7 @@ Gồm (build bằng `bash build-live.sh` từ `pos-live/`): `index.html`, `live.
 `style.css`, `manifest.webmanifest`, `sw.js`, `_headers` (tự sinh trong script),
 và toàn bộ `assets/` (giữ đúng cấu trúc `assets/...`, bao gồm `assets/img/products/`,
 `assets/img/toppings/opt/`, `assets/img/vua-tron/`, `assets/img/banh-trang-34/`,
-`assets/img/opt/`, `assets/icons/`, `assets/audio/`).
+`assets/img/vany-juice/`, `assets/img/opt/`, `assets/icons/`, `assets/audio/`).
 Loại ảnh gốc không dùng: `assets/img/toppings/*.jpg`, `assets/img/toppings/*.png`
 (KHÔNG xóa `.jpg` trong `assets/img/products/` vì các món gốc vẫn dùng `.jpg`).
 KHÔNG BAO GỒM: `server.js`, `README.md`, `package*.json`,

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'office-order-pwa-v6';
+const CACHE_NAME = 'office-order-pwa-v7';
 const CORE_SHELL = [
   './',
   './index.html',

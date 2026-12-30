@@ -367,6 +367,7 @@ function isPaidInLastState(lastWrap, uid, uname) {
 
 function shouldDeliverPayUrge(peer, msg, lastWrap) {
   if (!peer || !msg) return false;
+  if (lastWrap && lastWrap.fields && lastWrap.fields.orderSubmitted && lastWrap.fields.orderSubmitted.v !== true) return false;
   const uid = peer.uid ? String(peer.uid) : '';
   const uname = String(peer.uname || '').trim().toLowerCase();
   if (isPaidInLastState(lastWrap, uid, uname)) return false;
@@ -824,6 +825,12 @@ export class LiveRoom {
         this.bill = String(d.bill);
         try { await this.state.storage.put('billCode', this.bill); } catch (e) {}
       }
+      const prevSubVal = !!(prev && prev.fields && prev.fields.orderSubmitted && prev.fields.orderSubmitted.v === true);
+      const inSubVal = !!(incoming.fields && incoming.fields.orderSubmitted && incoming.fields.orderSubmitted.v === true);
+      if (prevSubVal && !inSubVal) {
+        this.lastPayUrge = null;
+        try { await this.state.storage.delete('lastPayUrge'); } catch (e) {}
+      }
       this.last = incoming;
       try { await saveLastWrap(this.state.storage, incoming); } catch (e) {}
       this.reportToBillIndex(this.bill || d.bill, incoming, false).catch(() => {});
@@ -1038,6 +1045,18 @@ export class LiveRoom {
         }
       }
       await this.dispatchRoomWebPush('order_finalized', d).catch(() => {});
+      return;
+    }
+
+    if (d.type === 'order_reopened') {
+      this.lastPayUrge = null;
+      try { await this.state.storage.delete('lastPayUrge'); } catch (e) {}
+      const out = JSON.stringify(d);
+      for (const s of this.state.getWebSockets()) {
+        if (s !== ws && !isHostPeer(s, d, this.last)) {
+          try { s.send(out); } catch (e) {}
+        }
+      }
       return;
     }
 

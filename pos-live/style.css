@@ -5793,6 +5793,110 @@ body {
   background: #3730A3;
   border-color: #3730A3;
 }
+.btn-host-tool.btn-host-undo-submit {
+  background: #FFF7ED;
+  color: #C2410C;
+  border-color: #FDBA74;
+}
+.btn-host-tool.btn-host-undo-submit:hover:not(:disabled) {
+  background: #EA580C;
+  color: #FFFFFF;
+  border-color: #EA580C;
+}
+.save-confirm-box,
+.undo-submit-box {
+  max-width: 460px;
+}
+.save-confirm-body,
+.undo-submit-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.save-confirm-card {
+  background: #F8FAF9;
+  border: 1px solid #D9E5DF;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.save-confirm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #475569;
+}
+.save-confirm-row strong {
+  color: #132B22;
+  font-weight: 700;
+  text-align: right;
+}
+.save-confirm-total {
+  margin-top: 4px;
+  padding-top: 9px;
+  border-top: 1px dashed #CBD5E1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #132B22;
+}
+.save-confirm-total strong {
+  color: #0A7259;
+  font-size: 17px;
+}
+.save-confirm-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.undo-submit-list {
+  margin: 0;
+  padding: 12px 14px 12px 30px;
+  background: #F8FAF9;
+  border: 1px solid #D9E5DF;
+  border-radius: 12px;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.undo-submit-paid-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #FFF7ED;
+  border: 1px solid #FDBA74;
+  color: #9A3412;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.btn-undo-submit-confirm {
+  background: #EA580C;
+  color: #FFFFFF;
+  border: 1px solid #EA580C;
+  font-weight: 700;
+}
+.btn-undo-submit-confirm:hover:not(:disabled) {
+  background: #C2410C;
+  border-color: #C2410C;
+}
 .bill-search-footer {
   display: flex;
   justify-content: space-between;
