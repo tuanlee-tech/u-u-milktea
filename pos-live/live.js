@@ -7033,7 +7033,7 @@
     var qrNote = (F.hostQrNote && F.hostQrNote.v) ? String(F.hostQrNote.v).trim() : '';
     var fontFam = window.getComputedStyle(document.body).fontFamily;
     var cUnit = (currentStore && currentStore.itemUnit) || 'món';
-    var includeSplit = ($('chkIncludeSplitInCanvas') ? $('chkIncludeSplitInCanvas').checked : true);
+    var includeSplit = ($('chkIncludeSplitInCanvas') ? $('chkIncludeSplitInCanvas').checked : false);
     var isSepayGrid = !!(qrInput && !Array.isArray(qrInput) && qrInput.mode === 'sepay-grid');
     var sepayGridItems = isSepayGrid
       ? (qrInput.items || []).filter(function (x) { return x && x.img; })
@@ -10428,7 +10428,7 @@
       if ($('splitBillHtmlSection')) $('splitBillHtmlSection').hidden = !autoShowSplit;
       if ($('btnToggleSplitHtml')) $('btnToggleSplitHtml').classList.toggle('is-active', autoShowSplit);
       if ($('btnToggleSplitText')) $('btnToggleSplitText').textContent = autoShowSplit ? 'Ẩn Bảng chia tiền từng bạn' : 'Xem Bảng chia tiền từng bạn';
-      if ($('chkIncludeSplitInCanvas')) $('chkIncludeSplitInCanvas').checked = true;
+      if ($('chkIncludeSplitInCanvas')) $('chkIncludeSplitInCanvas').checked = false;
       exportCanvasBill();
     };
   }
